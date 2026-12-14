@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8"> <!--Permite tiles y ñ, no reemplaza por simbologia-->
+    <title>Koda Workshop</title>
+</head>
+<body>
+    <h1>Koda Workshop</h1>
+
+    <main>
+        <section id="cliente">
+            <h2>Clientes</h2>
+            <form id="form-cliente">
+                <label for="nombre">Nombre</label>
+                <input type="text" id="nombre" required>
+
+                <label for="telefono">Teléfono</label>
+                <input type="tel" id="telefono" required>
+
+                <button type="submit">Guardar cliente</button>
+            </form>
+        </section>
+
+        <section id="bicicleta">
+            <h2>Bicicletas</h2>
+            <form id="form-bicicleta">
+                <label for="modelo">Modelo</label>
+                <input type="text" id="modelo" required>
+
+
+                <label for="estado">Estado</label>
+                <select id="estado">
+                    <option value="en reparación">En reparación</option>
+                    <option value="listo">Listo</option>
+                    <option value="entregado">Entregado</option>
+                </select>
+
+                    <label for="problema">Problema</label>
+                    <input type="text" id="problema" required>
+            
+            </form>
+        </section>
+            <button type="submit">Guardar bicicleta</button>
+
+    </main>
+</body>
+</html>
+
