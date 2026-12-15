@@ -95,10 +95,10 @@ function mostrarBicicletas () {
 
         botonEstado.addEventListener("click", () => {
             const bici = bicicletas.find (bici => bici.id === id);
-            if (bici.estado === "en reparción") {
+            if (bici.estado === "en reparación") {
                 bici.estado = "listo";
             } else if (bici.estado === "listo") {
-                bici.estado = "entregado"
+                bici.estado = "entregado";
             }
             mostrarBicicletas();
         })     
