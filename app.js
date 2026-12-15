@@ -13,7 +13,7 @@ const formBicicleta = document.querySelector("#form-bicicleta");
 const inputModelo = document.querySelector("#modelo");
 const inputProblema = document.querySelector("#problema");
 const selectEstado = document.querySelector("#estado");
-const listaBicicletas = document.querySelector("#lista-bicicletas")
+const listaBicicletas = document.querySelector("#lista-bicicletas");
 
 
 // Registro de cliente al enviar el formulario
@@ -66,17 +66,27 @@ formBicicleta.addEventListener("submit", (evento) => {
     };
 
     bicicletas.push(bicicleta);
-    monstrarBicicletas()
+    mostrarBicicletas()
     console.log(bicicletas)
     formBicicleta.reset();
 });
 
-function monstrarBicicletas () {
+function mostrarBicicletas () {
     listaBicicletas.innerHTML = "";
-    bicicletas.forEach(({clienteId, modelo, problema, estado}) => {
+    bicicletas.forEach(({id, clienteId, modelo, problema, estado}) => {
         const dueño = clientes.find(cliente => cliente.id === clienteId);
         const li = document.createElement("li");
         li.textContent = `${dueño.nombre}: ${modelo} - ${problema} (${estado})`;
+
+        const botonEliminar = document.createElement("button");
+        botonEliminar.textContent = "Eliminar";
+        li.appendChild(botonEliminar);
         listaBicicletas.appendChild(li);
+
+        botonEliminar.addEventListener("click", () => {
+            const posicion = bicicletas.findIndex(bici => bici.id === id);
+            bicicletas.splice(posicion, 1);
+            mostrarBicicletas();
+        })
     });
 }
