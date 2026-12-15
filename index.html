@@ -1,13 +1,14 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8"> <!--Permite tiles y ñ, no reemplaza por simbologia-->
+    <meta charset="UTF-8"> <!-- Permite tildes y ñ -->
     <title>Koda Workshop</title>
 </head>
 <body>
     <h1>Koda Workshop</h1>
 
     <main>
+        <!-- Clientes -->
         <section id="cliente">
             <h2>Clientes</h2>
             <form id="form-cliente">
@@ -19,18 +20,19 @@
 
                 <button type="submit">Guardar cliente</button>
             </form>
+            <!-- JS pinta aquí los clientes guardados -->
             <ul id="lista-clientes"></ul>
         </section>
 
+        <!-- Bicicletas -->
         <section id="bicicleta">
             <h2>Bicicletas</h2>
             <form id="form-bicicleta">
                 <label for="modelo">Modelo</label>
                 <input type="text" id="modelo" required>
 
-
                 <label for="estado">Estado</label>
-                <select id="estado">
+                <select id="estado"> <!-- value debe coincidir con los estados en JS -->
                     <option value="en reparación">En reparación</option>
                     <option value="listo">Listo</option>
                     <option value="entregado">Entregado</option>
@@ -38,15 +40,15 @@
 
                 <label for="problema">Problema</label>
                 <input type="text" id="problema" required>
-                
+                <label for="cliente-bici">Cliente</label>
+                <select id="cliente-bici"></select>
                 <button type="submit">Guardar bicicleta</button>
-
             </form>
+            <ul id="lista-bicicletas"></ul>
         </section>
-
     </main>
-    <script src="app.js"></script>
 
+    <!-- Al final del body para que el HTML exista cuando corra el script -->
+    <script src="app.js"></script>
 </body>
 </html>
-
