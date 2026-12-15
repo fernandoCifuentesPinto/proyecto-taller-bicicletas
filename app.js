@@ -88,5 +88,19 @@ function mostrarBicicletas () {
             bicicletas.splice(posicion, 1);
             mostrarBicicletas();
         })
-    });
+
+        const botonEstado = document.createElement("button");
+        botonEstado.textContent = "Cambiar estado";
+        li.appendChild(botonEstado);
+
+        botonEstado.addEventListener("click", () => {
+            const bici = bicicletas.find (bici => bici.id === id);
+            if (bici.estado === "en reparción") {
+                bici.estado = "listo";
+            } else if (bici.estado === "listo") {
+                bici.estado = "entregado"
+            }
+            mostrarBicicletas();
+        })     
+    }); 
 }
